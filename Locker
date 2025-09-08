@@ -1,0 +1,79 @@
+from time import struct_time
+import keyboard
+import time
+import threading
+import tkinter as tk
+from tkinter import simpledialog, messagebox
+import os
+import sys
+# Настройки
+PASSWORD = "2921932"
+MAX_ATTEMPTS = 3
+attempts = 0
+
+def check_password():
+    global attempts
+    entered = entry.get()
+    if entered == PASSWORD:
+        messagebox.showinfo("what?", "password right")
+        root.destroy()
+        sys.exit()
+    else:
+        attempts += 1
+        if attempts > MAX_ATTEMPTS:
+            messagebox.showerror("hahahaha", "this will go on for a long time")
+            root.destroy()
+            os.system("shutdown /r /t 0")
+        else:
+            messagebox.showerror("remember", f"tg help you!")
+
+def cleanup():
+    keyboard.unhook_all()
+
+# Создание окна
+root = tk.Tk()
+root.title("PASWORD LOCKER BY SHAHED")
+root.geometry("850x850")
+root.resizable(False, False)
+# Центровка окна
+root.update_idletasks()
+w = 350
+h = 180
+x = (root.winfo_screenwidth() // 2) - (w // 2)
+y = (root.winfo_screenheight() // 2) - (h // 2)
+root.geometry(f"{w}x{h}+{x}+{y}")
+# Перехват закрытия окна
+
+root.protocol("WM_DELETE_WINDOW", cleanup)
+
+# Делаем окно модальным
+root.attributes("-topmost", True)
+root.grab_set()
+root.focus_force()
+# Виджеты
+frame = tk.Frame(root, padx=20, pady=20)
+frame.pack(expand=True)
+
+label = tk.Label(frame, text="password", font=("Arial", 12))
+label.pack(pady=10)
+
+entry = tk.Entry(frame, show="*", font=("Arial", 12), width=20, justify="center")
+entry.pack(pady=5)
+entry.focus()
+
+button = tk.Button(frame, text="lock", font=("Arial", 12, "bold"), bg="#4CAF50", fg="white",
+width=20, command=check_password)
+button.pack(pady=15)
+
+# 🔒 Блокировка "системных" клавиш (насколько возможно)
+keyboard.block_key("alt")
+keyboard.block_key("tab")
+keyboard.block_key("windows")
+keyboard.block_key("ctrl")
+keyboard.block_key("esc")
+keyboard.block_key("shift")
+keyboard.block_key("delete")
+keyboard.block_key("enter")
+keyboard.block_key("l")
+
+root.mainloop()
